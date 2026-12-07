@@ -47,4 +47,4 @@ def search(jobs, city=None, role_contains=None, fresher_only=True):
         results = [j for j in results if j["city"] == normalize_city(city)]
     if role_contains:
         results = [j for j in results if role_contains.lower() in j["title"].lower()]
-    return results
+    return sorted(results, key=lambda j: j["posted_on"], reverse=True)

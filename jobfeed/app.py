@@ -19,7 +19,7 @@ def health():
     return {"status": "ok"}
 
 
-@app.get("/search")
-def search(city: str | None = None, role_contains: str | None = None, fresher_only: bool = True):
-    results = search_jobs(JOBS, city=city, role_contains=role_contains, fresher_only=fresher_only)
+@app.get("/jobs")
+def jobs(city: str | None = None, q: str | None = None, fresher_only: bool = True):
+    results = search_jobs(JOBS, city=city, role_contains=q, fresher_only=fresher_only)
     return {"count": len(results), "jobs": results}
