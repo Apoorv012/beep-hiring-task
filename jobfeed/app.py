@@ -14,6 +14,11 @@ with open(DATA_PATH) as f:
 app = FastAPI(title="Job Feed")
 
 
+@app.api_route("/", methods=["GET", "HEAD"])
+def root():
+    return {"service": "job-feed", "endpoints": ["/health", "/jobs"]}
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
